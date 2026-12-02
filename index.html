@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live NYC Subway Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <header class="brand-row">
+        <div class="brand-mark">M</div>
+        <div><div class="eyebrow">NYC TRANSIT</div><h1>Train watch</h1></div>
+      </header>
+
+      <section class="route-card">
+        <div class="route-overview" aria-hidden="true">
+          <span style="--route-color:#ee352e">1</span><span style="--route-color:#ee352e">2</span><span style="--route-color:#ee352e">3</span>
+          <span style="--route-color:#00933c">4</span><span style="--route-color:#00933c">5</span><span style="--route-color:#b933ad">7</span>
+        </div>
+        <div class="route-copy"><div class="eyebrow">LIVE ROUTES</div><h2>NYC subway</h2><p>Routes 1, 2, 3, 4, 5, and 7</p></div>
+      </section>
+
+      <section class="feed-status" aria-live="polite">
+        <span class="live-dot" id="live-dot"></span>
+        <div><strong id="feed-state">Connecting to MTA feed…</strong><span id="feed-time">Waiting for first update</span></div>
+        <button id="refresh" title="Refresh now" aria-label="Refresh now">↻</button>
+      </section>
+
+      <div id="route-filters" class="route-filters" aria-label="Filter train routes"></div>
+      <div class="section-heading"><h2>Live trains</h2><span id="train-count" class="count-pill">—</span></div>
+      <div id="train-list" class="train-list"><div class="empty-state">Loading current train updates…</div></div>
+
+      <section class="history-card" aria-live="polite">
+        <div class="section-heading"><h2>History · 7 days</h2><a href="/api/history-summary" target="_blank" rel="noreferrer">Details ↗</a></div>
+        <p id="history-summary">Loading prediction and arrival totals…</p>
+      </section>
+
+      <footer class="sidebar-footer">
+        <p>Positions use MTA station updates; exact GPS is not provided. Arrival and dwell measurements are marked uncertain because they are inferred between feed samples.</p>
+        <a href="https://api.mta.info/" target="_blank" rel="noreferrer">MTA data source ↗</a>
+      </footer>
+    </aside>
+
+    <section class="map-area" aria-label="Map showing live subway train locations">
+      <div id="map"></div>
+      <div class="map-heading"><span class="map-badge">MTA SUBWAY</span><span class="street-label">New York City</span></div>
+      <div class="map-legend"><span>Train positions are station estimates</span></div>
+      <div id="toast" class="toast" role="status"></div>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/route-data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

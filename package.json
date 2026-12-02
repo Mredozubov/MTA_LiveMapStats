@@ -1,0 +1,10 @@
+{
+  "name": "nyc-subway-live-map",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A live map and local history collector for NYC subway trains using MTA GTFS-Realtime data",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
